@@ -27,13 +27,12 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
   const [directorName, setDirectorName] = useState('');
   const [phone, setPhone] = useState('');
   const [targetGrade, setTargetGrade] = useState('초·중등 통합');
-  const [mainSubjects, setMainSubjects] = useState('영어·수학 중심');
+  const [mainSubjects, setMainSubjects] = useState('영어·수학 중심 일일 학습지');
   const [studentCount, setStudentCount] = useState('10~30명 규모');
   const [memo, setMemo] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [submittedLead, setSubmittedLead] = useState<PilotLead | null>(null);
 
-  // 로컬 관리자 접수 확인 모달
   const [adminOpen, setAdminOpen] = useState(false);
   const [savedLeads, setSavedLeads] = useState<PilotLead[]>([]);
 
@@ -77,57 +76,57 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
     <>
       <section
         id="pilot-apply"
-        className="border-t border-slate-200/70 bg-gradient-to-b from-blue-50/70 to-white py-16 sm:py-24"
+        className="border-t border-slate-200/70 bg-gradient-to-b from-blue-50/70 to-white py-20 sm:py-28 lg:py-32"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-start gap-10 lg:grid-cols-12">
-            {/* 좌측 파트너 혜택 안내 (가격 확정 전 부담 없는 파일럿 중심) */}
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-12">
+          <div className="grid items-start gap-12 lg:grid-cols-12">
+            {/* 좌측 파트너 혜택 안내 */}
             <div className="lg:col-span-5">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-3.5 py-1 text-xs font-extrabold text-white">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-600 px-4 py-1.5 text-xs font-extrabold text-white sm:text-sm">
                 <Rocket className="h-3.5 w-3.5" />
                 초기 창립 파트너 공부방 모집
               </span>
-              <h2 className="mt-4 text-2xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-3xl">
+              <h2 className="mt-5 text-[24px]/[1.46] font-extrabold tracking-tight text-slate-900 sm:text-[32px]/[1.44]">
                 부담 없이 우리 공부방 학생들과
                 <br />
                 <span className="text-blue-600">무료 파일럿으로 먼저 경험</span>해 보세요.
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+              <p className="mt-5 text-sm leading-[1.8] text-slate-600 sm:text-base sm:leading-[1.8]">
                 복잡한 초기 세팅이나 약정 부담 없이, 실제 우리 공부방 진도와 학생들에게 얼마나 잘 맞는지 직접 확인하신 뒤 결정하실 수 있습니다.
               </p>
 
-              <div className="mt-6 space-y-3.5">
-                <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm">
+              <div className="mt-7 space-y-4">
+                <div className="flex items-start gap-3.5 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-600" />
                   <div>
                     <p className="text-sm font-extrabold text-slate-900">
                       1개월 무료 파일럿 체험 제공
                     </p>
-                    <p className="text-xs text-slate-600">
-                      진도별 상·중·하 일일 학습지 배정부터 고양이 순공 타이머, 학부모 리포트까지 전 기능을 무료로 체험합니다.
+                    <p className="mt-1 text-xs leading-[1.7] text-slate-600">
+                      진도별 상·중·하 일일 학습지 배정부터 고양이 순공 타이머, 학부모 실시간 모니터링 웹까지 전 기능을 무료로 체험합니다.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm">
+                <div className="flex items-start gap-3.5 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
                   <div>
                     <p className="text-sm font-extrabold text-slate-900">
                       우리 공부방 이름·로고 맞춤 세팅 무상 지원
                     </p>
-                    <p className="text-xs text-slate-600">
-                      학부모님께 발송되는 리포트 상단에 원장님 공부방 전용 브랜드를 깔끔하게 입혀 드립니다.
+                    <p className="mt-1 text-xs leading-[1.7] text-slate-600">
+                      학부모님께 공유되는 대시보드와 리포트 상단에 원장님 공부방 전용 브랜드를 깔끔하게 입혀 드립니다.
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-white p-4 shadow-sm">
+                <div className="flex items-start gap-3.5 rounded-2xl border border-blue-100 bg-white p-5 shadow-sm">
                   <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-amber-500" />
                   <div>
                     <p className="text-sm font-extrabold text-slate-900">
                       동네 내 차별화 보호 &amp; 현장 맞춤 기능 반영
                     </p>
-                    <p className="text-xs text-slate-600">
+                    <p className="mt-1 text-xs leading-[1.7] text-slate-600">
                       창립 파트너 원장님께서 현장에서 요청하시는 과목·운영 편의 기능을 최우선으로 반영해 드립니다.
                     </p>
                   </div>
@@ -135,18 +134,18 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
               </div>
             </div>
 
-            {/* 우측 10초 간편 신청 폼 */}
+            {/* 우측 간편 신청 폼 */}
             <div className="lg:col-span-7">
-              <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-device sm:p-8">
+              <div className="rounded-3xl border border-slate-200 bg-white p-7 shadow-device sm:p-9">
                 {submittedLead ? (
-                  <div className="py-8 text-center">
+                  <div className="py-10 text-center">
                     <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-600">
                       <Sparkles className="h-8 w-8" />
                     </div>
-                    <h3 className="mt-4 text-xl font-extrabold text-slate-900 sm:text-2xl">
+                    <h3 className="mt-5 text-xl font-extrabold leading-[1.45] text-slate-900 sm:text-2xl">
                       [{submittedLead.academyName}] 무료 파일럿 상담 신청이 접수되었습니다!
                     </h3>
-                    <p className="mt-2 text-sm text-slate-600">
+                    <p className="mt-3 text-sm leading-[1.75] text-slate-600">
                       남겨주신 연락처({submittedLead.phone})로 빠르게 연락드려 우리 공부방 맞춤 세팅과 데모 계정을 안내해 드리겠습니다.
                     </p>
                     <button
@@ -158,18 +157,18 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
                         setPhone('');
                         setMemo('');
                       }}
-                      className="mt-6 rounded-xl border border-slate-200 px-5 py-2.5 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                      className="mt-7 rounded-xl border border-slate-200 px-5 py-3 text-xs font-bold text-slate-600 hover:bg-slate-50"
                     >
                       추가 신청서 작성하기
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-4">
-                    <div className="border-b border-slate-100 pb-3">
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="border-b border-slate-100 pb-4">
                       <h3 className="text-lg font-extrabold text-slate-900 sm:text-xl">
                         무료 파일럿 체험 &amp; 도입 상담 신청
                       </h3>
-                      <p className="mt-0.5 text-xs text-slate-500">
+                      <p className="mt-1 text-xs text-slate-500">
                         회원가입 없이 30초면 신청이 완료됩니다.
                       </p>
                     </div>
@@ -185,7 +184,7 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
                           value={academyName}
                           onChange={(e) => setAcademyName(e.target.value)}
                           placeholder={`예: ${defaultAcademyName || '한빛수학공부방'}`}
-                          className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                          className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                         />
                       </div>
 
@@ -198,7 +197,7 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
                           value={directorName}
                           onChange={(e) => setDirectorName(e.target.value)}
                           placeholder="예: 김원장"
-                          className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                          className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                         />
                       </div>
                     </div>
@@ -214,7 +213,7 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="예: 010-1234-5678"
-                          className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                          className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                         />
                       </div>
 
@@ -225,7 +224,7 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
                         <select
                           value={studentCount}
                           onChange={(e) => setStudentCount(e.target.value)}
-                          className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
+                          className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
                         >
                           <option>10명 미만 (초기/소수정예)</option>
                           <option>10~30명 규모</option>
@@ -243,7 +242,7 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
                         <select
                           value={targetGrade}
                           onChange={(e) => setTargetGrade(e.target.value)}
-                          className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
+                          className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
                         >
                           <option>초·중등 통합</option>
                           <option>초등 전문</option>
@@ -259,12 +258,12 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
                         <select
                           value={mainSubjects}
                           onChange={(e) => setMainSubjects(e.target.value)}
-                          className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
+                          className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:border-blue-600 focus:outline-none"
                         >
                           <option>영어·수학 중심 일일 학습지</option>
                           <option>중등 전 과목 내신 &amp; 영단어</option>
                           <option>순공 타이머 &amp; 자습 습관 관리</option>
-                          <option>학부모 리포트 &amp; 전체 패키지</option>
+                          <option>학부모 모니터링 &amp; 전체 패키지</option>
                         </select>
                       </div>
                     </div>
@@ -274,11 +273,11 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
                         공부방 운영 중 가장 해결하고 싶은 고민 (선택)
                       </label>
                       <textarea
-                        rows={2}
+                        rows={3}
                         value={memo}
                         onChange={(e) => setMemo(e.target.value)}
                         placeholder="예: 중1~중3 수준별 매일 숙제 채점이 너무 벅찹니다 / 아이들 자습 시간 스마트폰 통제가 필요합니다"
-                        className="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
+                        className="mt-2 w-full rounded-xl border border-slate-300 px-4 py-3 text-sm leading-[1.6] text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-600/15"
                       />
                     </div>
 
@@ -299,21 +298,21 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
       </section>
 
       {/* 푸터 */}
-      <footer className="border-t border-slate-200 bg-white py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6 lg:px-8">
+      <footer className="border-t border-slate-200 bg-white py-12">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-5 sm:flex-row sm:px-8 lg:px-12">
           <div>
             <p className="text-sm font-extrabold text-slate-800">
               스터디펄스 (StudyPulse) · 초·중등 공부방 맞춤형 데일리 완전학습 솔루션
             </p>
-            <p className="mt-0.5 text-xs text-slate-500">
-              진도별 상·중·하 일일 학습지 자동화 · 스마트폰 봉인 캐릭터 타이머 · 학부모 안심 리포트
+            <p className="mt-1 text-xs text-slate-500">
+              진도별 상·중·하 일일 학습지 자동화 · 스마트폰 봉인 캐릭터 타이머 · 학부모 실시간 모니터링
             </p>
           </div>
 
           <button
             type="button"
             onClick={openAdminModal}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-500 hover:bg-slate-50 hover:text-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-500 hover:bg-slate-50 hover:text-slate-800"
           >
             <ClipboardList className="h-3.5 w-3.5" />
             접수 내역 확인 (관리자 미리보기)
@@ -330,7 +329,7 @@ export const PilotApplicationSection: React.FC<PilotApplicationSectionProps> = (
                 <h3 className="text-base font-extrabold text-slate-900">
                   파일럿 신청 접수 내역 ({savedLeads.length}건)
                 </h3>
-                <p className="text-xs text-slate-500">
+                <p className="mt-0.5 text-xs text-slate-500">
                   현재 브라우저 로컬 저장소 기준이며, 배포 시 환경변수(VITE_LEAD_WEBHOOK_URL) 또는 Firebase DB로 즉시 연동됩니다.
                 </p>
               </div>

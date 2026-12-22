@@ -3,6 +3,7 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { TheoryFrameworkSection } from './components/TheoryFrameworkSection';
 import { TeacherAssignSimulator } from './components/TeacherAssignSimulator';
+import { SubjectSampleQuizSection } from './components/SubjectSampleQuizSection';
 import { CatTimerSimulator } from './components/CatTimerSimulator';
 import { ParentReportSimulator } from './components/ParentReportSimulator';
 import { MarketingBenefitSection } from './components/MarketingBenefitSection';
@@ -21,6 +22,7 @@ export function App() {
         <HeroSection />
         <TheoryFrameworkSection />
         <TeacherAssignSimulator />
+        <SubjectSampleQuizSection />
         <CatTimerSimulator
           parentCheerMessage={parentCheerMessage}
           academyName={academyName}
